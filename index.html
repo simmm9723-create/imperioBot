@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tribunal Supremo do Império</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #581c87 0%, #7c3aed 50%, #000000 100%);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom, #581c87, #000000);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fbbf24, #f59e0b, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 5px #fbbf24); }
+            to { filter: drop-shadow(0 0 20px #fbbf24); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #d1d5db;
+            margin-bottom: 2rem;
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-dark {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #fbbf24, #dc2626);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-text {
+            font-size: 1.25rem;
+            color: #d1d5db;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Forms */
+        .form-container {
+            background: linear-gradient(135deg, #581c87, #7c3aed);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 2px solid #fbbf24;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            color: #fbbf24;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #6b7280;
+            border-radius: 0.5rem;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #fbbf24;
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+        }
+
+        .form-textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #dc2626, #ef4444);
+            color: white;
+            font-weight: bold;
+            font-size: 1.25rem;
+            border: 2px solid #dc2626;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #ef4444, #dc2626);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #fbbf24, #f59e0b);
+            color: #000;
+            font-weight: bold;
+            font-size: 1.25rem;
+            border: 2px solid #fbbf24;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(45deg, #f59e0b, #fbbf24);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(251, 191, 36, 0.3);
+        }
+
+        /* Preview */
+        .preview-card {
+            background: rgba(124, 58, 237, 0.2);
+            border: 2px solid #7c3aed;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            display: none;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .preview-title {
+            color: #fbbf24;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .preview-field {
+            margin-bottom: 0.75rem;
+            padding: 0.5rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 0.25rem;
+        }
+
+        .preview-label {
+            color: #fbbf24;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .preview-value {
+            color: #d1d5db;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #7c3aed, #581c87);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            border: 1px solid #fbbf24;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fbbf24;
+        }
+
+        .stat-label {
+            color: #d1d5db;
+            margin-top: 0.5rem;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .alert-success {
+            background: #064e3b;
+            border: 1px solid #059669;
+            color: #6ee7b7;
+        }
+
+        .alert-error {
+            background: #7f1d1d;
+            border: 1px solid #dc2626;
+            color: #fca5a5;
+        }
+
+        /* Crimes System */
+        .crimes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .crime-category {
+            background: linear-gradient(135deg, #991b1b, #dc2626);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 2px solid #dc2626;
+            transition: transform 0.3s ease;
+        }
+
+        .crime-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .crime-category h3 {
+            color: #fbbf24;
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .crime-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            transition: background 0.3s ease;
+        }
+
+        .crime-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .crime-checkbox {
+            margin-right: 0.75rem;
+        }
+
+        .crime-name {
+            flex: 1;
+            color: white;
+        }
+
+        .crime-time {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        .sentence-card {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 2px solid #dc2626;
+            text-align: center;
+            margin-top: 2rem;
+            display: none;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .sentence-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ef4444;
+            margin-bottom: 1rem;
+        }
+
+        .sentence-punishment {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ef4444;
+            margin: 1rem 0;
+        }
+
+        /* Decretos */
+        .decretos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .decreto-card {
+            background: linear-gradient(135deg, #b45309, #d97706);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 2px solid #fbbf24;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .decreto-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .decreto-card p {
+            color: white;
+            font-size: 1rem;
+            line-height: 1.4;
+            margin: 0;
+            text-align: center;
+        }
+
+        /* History System */
+        .reports-history {
+            margin-top: 3rem;
+            background: rgba(0,0,0,0.3);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid #7c3aed;
+        }
+
+        .history-title {
+            color: #fbbf24;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .history-controls {
+            margin-bottom: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .control-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-approve {
+            background: linear-gradient(45deg, #059669, #10b981);
+            color: white;
+        }
+
+        .btn-reject {
+            background: linear-gradient(45deg, #dc2626, #ef4444);
+            color: white;
+        }
+
+        .btn-export {
+            background: linear-gradient(45deg, #7c3aed, #8b5cf6);
+            color: white;
+        }
+
+        .btn-clear {
+            background: linear-gradient(45deg, #4b5563, #6b7280);
+            color: white;
+        }
+
+        .history-item {
+            background: rgba(88, 28, 135, 0.3);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid #7c3aed;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .history-name {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        .history-date {
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .history-type {
+            color: #c084fc;
+            margin-bottom: 0.5rem;
+        }
+
+        .history-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background: #7c2d12;
+            color: #fed7aa;
+        }
+
+        .status-approved {
+            background: #064e3b;
+            color: #6ee7b7;
+        }
+
+        .status-rejected {
+            background: #7f1d1d;
+            color: #fca5a5;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .action-btn {
+            padding: 0.25rem 0.75rem;
+            border: none;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .approve-btn {
+            background: #059669;
+            color: white;
+        }
+
+        .reject-btn {
+            background: #dc2626;
+            color: white;
+        }
+
+        .discord-status {
+            margin-left: 0.5rem;
+            font-size: 0.75rem;
+            padding: 0.125rem 0.5rem;
+            border-radius: 1rem;
+            background: rgba(124, 58, 237, 0.2);
+            color: #8b5cf6;
+        }
+
+        /* Footer */
+        .footer {
+            background: #000000;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #dc2626, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .crimes-grid, .decretos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">👑</div>
+            <h1 class="hero-title">TRIBUNAL SUPREMO</h1>
+            <h2 class="hero-title">DO IMPÉRIO</h2>
+            <p class="hero-subtitle">⚖️ A sentença é lei. O Imperador observa. ⚖️</p>
+            <div style="font-size: 3rem; margin-top: 2rem; color: #dc2626;">🛡️</div>
+        </div>
+    </section>
+
+    <!-- Sobre Nós -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">👑 SOBRE NÓS 👑</h2>
+            <p class="section-text">
+                O Império foi erguido sobre os princípios da ordem, da justiça e da soberania absoluta. 
+                Sua missão é garantir que cada súdito cumpra com seu dever, preservando a harmonia e a grandeza imperial.
+            </p>
+        </div>
+    </section>
+
+    <!-- Nossa Missão -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">⚔️ NOSSA MISSÃO ⚔️</h2>
+            <p class="section-text">
+                O objetivo supremo do Império é levar paz, disciplina e integridade a todos os servidores do Discord, 
+                estabelecendo a justiça como fundamento inegociável.
+            </p>
+        </div>
+    </section>
+
+    <!-- Sistema de Relatórios -->
+    <section class="section section-dark">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div style="font-size: 4rem; color: #fbbf24; margin-bottom: 1rem;">📜</div>
+                <h2 class="section-title">📋 SISTEMA DE RELATÓRIOS IMPERIAIS 📋</h2>
+            </div>
+
+            <!-- Estatísticas -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="statJulgamento">0</div>
+                    <div class="stat-label">⚖️ Julgamentos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statConversa">0</div>
+                    <div class="stat-label">👑 Conversas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statViolacao">0</div>
+                    <div class="stat-label">📜 Violações</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statSugestao">0</div>
+                    <div class="stat-label">💡 Sugestões</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statReclamacao">0</div>
+                    <div class="stat-label">🛡️ Reclamações</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statTotal">0</div>
+                    <div class="stat-label">📊 Total</div>
+                </div>
+            </div>
+
+            <!-- Alertas -->
+            <div id="successAlert" class="alert alert-success">
+                <span>✅</span>
+                <span>Relatório enviado ao Conselho Imperial com sucesso!</span>
+            </div>
+            
+            <div id="errorAlert" class="alert alert-error">
+                <span>❌</span>
+                <span>Erro ao enviar relatório. Tente novamente.</span>
+            </div>
+
+            <!-- Formulário -->
+            <div class="form-container">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+                    <div class="form-group">
+                        <label class="form-label">👤 Nome do Súdito</label>
+                        <input type="text" id="nomeInput" class="form-input" placeholder="Digite seu nome..." required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">📋 Tipo de Solicitação</label>
+                        <select id="tipoInput" class="form-input" required>
+                            <option value="">Selecione uma categoria</option>
+                            <option value="⚖️ Solicitação de Julgamento">⚖️ Solicitação de Julgamento</option>
+                            <option value="👑 Conversa com o Imperador">👑 Conversa com o Imperador</option>
+                            <option value="📜 Violação de Decreto">📜 Violação de Decreto</option>
+                            <option value="💡 Sugestão Imperial">💡 Sugestão Imperial</option>
+                            <option value="🛡️ Reclamação">🛡️ Reclamação</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">📝 Motivo (mínimo 3 linhas ou 150 caracteres)</label>
+                    <textarea id="motivoInput" class="form-input form-textarea" placeholder="Descreva detalhadamente o motivo da sua solicitação..." required rows="4"></textarea>
+                    <div style="text-align: right; margin-top: 0.5rem;">
+                        <small style="color: #9ca3af;" id="charCount">0/150 caracteres</small>
+                    </div>
+                </div>
+                
+                <button id="generateBtn" class="btn-secondary">📋 GERAR PRÉ-VISUALIZAÇÃO</button>
+                
+                <!-- Pré-visualização -->
+                <div id="previewCard" class="preview-card">
+                    <div class="preview-title">📜 PRÉ-VISUALIZAÇÃO DO RELATÓRIO IMPERIAL</div>
+                    <div class="preview-field">
+                        <span class="preview-label">👤 Súdito:</span>
+                        <span class="preview-value" id="previewNome"></span>
+                    </div>
+                    <div class="preview-field">
+                        <span class="preview-label">📋 Tipo de Solicitação:</span>
+                        <span class="preview-value" id="previewTipo"></span>
+                    </div>
+                    <div class="preview-field">
+                        <span class="preview-label">⬇️ Motivo:</span>
+                        <div class="preview-value" id="previewMotivo" style="white-space: pre-wrap; margin-top: 0.5rem;"></div>
+                    </div>
+                    <div class="preview-field">
+                        <span class="preview-label">📅 Data:</span>
+                        <span class="preview-value" id="previewData"></span>
+                    </div>
+                    <div class="preview-field">
+                        <span class="preview-label">⏰ Horário de Envio:</span>
+                        <span class="preview-value" id="previewHorario"></span>
+                    </div>
+                    
+                    <button id="sendBtn" class="btn-primary">🚀 ENVIAR RELATÓRIO AO IMPÉRIO</button>
+                </div>
+            </div>
+
+            <!-- Histórico de Relatórios -->
+            <div class="reports-history" id="reportsHistory" style="display: none;">
+                <div class="history-title">📚 HISTÓRICO DE RELATÓRIOS</div>
+                
+                <!-- Controles Administrativos -->
+                <div class="history-controls">
+                    <button onclick="approveAllPending()" class="control-btn btn-approve">
+                        ✅ APROVAR TODOS PENDENTES
+                    </button>
+                    <button onclick="rejectAllPending()" class="control-btn btn-reject">
+                        ❌ REJEITAR TODOS PENDENTES
+                    </button>
+                    <button onclick="exportData()" class="control-btn btn-export">
+                        📊 EXPORTAR DADOS
+                    </button>
+                    <button onclick="clearHistory()" class="control-btn btn-clear">
+                        🗑️ LIMPAR HISTÓRICO
+                    </button>
+                </div>
+                
+                <div id="historyList"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tribunal de Julgamento -->
+    <section class="section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div style="font-size: 4rem; color: #dc2626; margin-bottom: 1rem;">⚖️</div>
+                <h2 class="section-title" style="color: #dc2626;">TRIBUNAL DE JULGAMENTO</h2>
+            </div>
+
+            <div class="crimes-grid">
+                <div class="crime-category">
+                    <h3>⚡ Crimes Leves</h3>
+                    <div class="crime-item" onclick="toggleCrime('leve-desrespeito', 'Desrespeito Menor', 5)">
+                        <input type="checkbox" class="crime-checkbox" id="leve-desrespeito">
+                        <span class="crime-name">Desrespeito Menor</span>
+                        <span class="crime-time">5min</span>
+                    </div>
+                    <div class="crime-item" onclick="toggleCrime('leve-linguagem', 'Linguagem Imprópria', 10)">
+                        <input type="checkbox" class="crime-checkbox" id="leve-linguagem">
+                        <span class="crime-name">Linguagem Imprópria</span>
+                        <span class="crime-time">10min</span>
+                    </div>
+                    <div class="crime-item" onclick="toggleCrime('leve-spam', 'Spam Leve', 15)">
+                        <input type="checkbox" class="crime-checkbox" id="leve-spam">
+                        <span class="crime-name">Spam Leve</span>
+                        <span class="crime-time">15min</span>
+                    </div>
+                </div>
+
+                <div class="crime-category">
+                    <h3>⚡⚡ Crimes Moderados</h3>
+                    <div class="crime-item" onclick="toggleCrime('mod-desobediencia', 'Desobediência Civil', 30)">
+                        <input type="checkbox" class="crime-checkbox" id="mod-desobediencia">
+                        <span class="crime-name">Desobediência Civil</span>
+                        <span class="crime-time">30min</span>
+                    </div>
+                    <div class="crime-item" onclick="toggleCrime('mod-perturbacao', 'Perturbação da Ordem', 45)">
+                        <input type="checkbox" class="crime-checkbox" id="mod-perturbacao">
+                        <span class="crime-name">Perturbação da Ordem</span>
+                        <span class="crime-time">45min</span>
+                    </div>
+                    <div class="crime-item" onclick="toggleCrime('mod-desacato', 'Desacato à Autoridade', 60)">
+                        <input type="checkbox" class="crime-checkbox" id="mod-desacato">
+                        <span class="crime-name">Desacato à Autoridade</span>
+                        <span class="crime-time">60min</span>
+                    </div>
+                </div>
+
+                <div class="crime-category">
+                    <h3>⚡⚡⚡ Crimes Graves</h3>
+                    <div class="crime-item" onclick="toggleCrime('grave-traicao', 'Traição ao Império', 120)">
+                        <input type="checkbox" class="crime-checkbox" id="grave-traicao">
+                        <span class="crime-name">Traição ao Império</span>
+                        <span class="crime-time">120min</span>
+                    </div>
+                    <div class="crime-item" onclick="toggleCrime('grave-conspiracao', 'Conspiração', 180)">
+                        <input type="checkbox" class="crime-checkbox" id="grave-conspiracao">
+                        <span class="crime-name">Conspiração</span>
+                        <span class="crime-time">180min</span>
+                    </div>
+                    <div class="crime-item" onclick="toggleCrime('grave-alta-traicao', 'Alta Traição', 300)">
+                        <input type="checkbox" class="crime-checkbox" id="grave-alta-traicao">
+                        <span class="crime-name">Alta Traição</span>
+                        <span class="crime-time">300min</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sentenceCard" class="sentence-card">
+                <div style="color: #ef4444; font-size: 3rem; margin-bottom: 1rem;">⚠️</div>
+                <h3 class="sentence-title">SENTENÇA IMPERIAL</h3>
+                <div style="margin-bottom: 1rem;">
+                    <p style="color: #d1d5db; margin-bottom: 0.5rem;">Crimes Selecionados:</p>
+                    <div id="selectedCrimes" style="color: #fbbf24;"></div>
+                </div>
+                <div id="totalPunishment" class="sentence-punishment">PUNIÇÃO: 0 MINUTOS</div>
+                <button onclick="clearSentence()" style="padding: 0.75rem 2rem; background: linear-gradient(45deg, #4b5563, #6b7280); color: white; font-weight: bold; border: none; border-radius: 0.5rem; cursor: pointer; transition: all 0.3s ease;">
+                    🔄 LIMPAR SENTENÇA
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Decretos do Imperador -->
+    <section class="section section-dark">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div style="font-size: 4rem; color: #fbbf24; margin-bottom: 1rem;">👑</div>
+                <h2 class="section-title">📜 DECRETOS DO IMPERADOR 📜</h2>
+            </div>
+            
+            <div class="decretos-grid">
+                <div class="decreto-card">
+                    <div style="color: #fbbf24; font-size: 2rem; margin-bottom: 1rem;">📜</div>
+                    <p><strong>Decreto I:</strong> É dever de todo súdito respeitar os símbolos imperiais.</p>
+                </div>
+                <div class="decreto-card">
+                    <div style="color: #fbbf24; font-size: 2rem; margin-bottom: 1rem;">📜</div>
+                    <p><strong>Decreto II:</strong> Nenhum súdito pode se ausentar das cerimônias sem permissão do Conselho.</p>
+                </div>
+                <div class="decreto-card">
+                    <div style="color: #fbbf24; font-size: 2rem; margin-bottom: 1rem;">📜</div>
+                    <p><strong>Decreto III:</strong> Toda palavra contra o Imperador será julgada como traição.</p>
+                </div>
+                <div class="decreto-card">
+                    <div style="color: #fbbf24; font-size: 2rem; margin-bottom: 1rem;">📜</div>
+                    <p><strong>Decreto IV:</strong> Os relatórios ao Tribunal devem ser tratados com máxima seriedade.</p>
+                </div>
+                <div class="decreto-card">
+                    <div style="color: #fbbf24; font-size: 2rem; margin-bottom: 1rem;">📜</div>
+                    <p><strong>Decreto V:</strong> A justiça imperial será aplicada sem exceção a todos os súditos.</p>
+                </div>
+                <div class="decreto-card">
+                    <div style="color: #fbbf24; font-size: 2rem; margin-bottom: 1rem;">📜</div>
+                    <p><strong>Decreto VI:</strong> O Conselho Imperial tem autoridade suprema sobre todas as decisões.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="container">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">👑</div>
+            <h3 class="footer-title">VIVA AO IMPÉRIO</h3>
+            <p style="color: #d1d5db; margin-top: 1rem;">⚔️ Ordem • Justiça • Soberania ⚔️</p>
+            <p style="color: #9ca3af; margin-top: 0.5rem; font-size: 0.875rem;">
+                🛡️ Sistema de Edição Discord: ✅ Aprovar • ❌ Rejeitar 🛡️
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Configurações do Sistema
+        const WEBHOOK_URL = "https://discord.com/api/webhooks/1415177490745262162/CzNhSM3idoSux3ELPeXrkDM9Qrr--d1lzQ8VYgG08PhFUgRlvxOdWaAtu1bdVwjlGDHC";
+        
+        const ADMIN_USERS = {
+            "!lucasss 👑": "1335998558968741972",
+            "Imperador Bento": "767111465165258803", 
+            "SilvaxxZ": "1171224066661822566"
+        };
+
+        // Variáveis de Estado
+        let reportHistory = JSON.parse(localStorage.getItem('reportHistory')) || [];
+        let reportStats = JSON.parse(localStorage.getItem('reportStats')) || {
+            julgamento: 0,
+            conversa: 0,
+            violacao: 0,
+            sugestao: 0,
+            reclamacao: 0,
+            total: 0
+        };
+        let discordMessages = JSON.parse(localStorage.getItem('discordMessages')) || {};
+        let selectedCrimes = [];
+        let totalPunishment = 0;
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStats();
+            loadHistory();
+            initCharacterCounter();
+            initEventListeners();
+        });
+
+        // Funções de Inicialização
+        function initEventListeners() {
+            document.getElementById('generateBtn').addEventListener('click', generatePreview);
+            document.getElementById('sendBtn').addEventListener('click', sendReport);
+            document.getElementById('motivoInput').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && e.ctrlKey) {
+                    generatePreview();
+                }
+            });
+            document.getElementById('nomeInput').addEventListener('input', function() {
+                this.value = this.value.replace(/[^a-zA-ZÀ-ÿ0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~`]/g, '');
+            });
+        }
+
+        function initCharacterCounter() {
+            const textarea = document.getElementById('motivoInput');
+            const counter = document.getElementById('charCount');
+            
+            textarea.addEventListener('input', function() {
+                const count = this.value.length;
+                counter.textContent = `${count}/150 caracteres`;
+                
+                if (count >= 150) {
+                    counter.style.color = '#10b981';
+                } else if (count >= 100) {
+                    counter.style.color = '#fbbf24';
+                } else {
+                    counter.style.color = '#9ca3af';
+                }
+            });
+        }
+
+        // Funções de Estatísticas
+        function updateStats() {
+            document.getElementById('statJulgamento').textContent = reportStats.julgamento;
+            document.getElementById('statConversa').textContent = reportStats.conversa;
+            document.getElementById('statViolacao').textContent = reportStats.violacao;
+            document.getElementById('statSugestao').textContent = reportStats.sugestao;
+            document.getElementById('statReclamacao').textContent = reportStats.reclamacao;
+            document.getElementById('statTotal').textContent = reportStats.total;
+        }
+
+        function incrementStat(tipo) {
+            if (tipo.includes('Julgamento')) reportStats.julgamento++;
+            else if (tipo.includes('Conversa')) reportStats.conversa++;
+            else if (tipo.includes('Violação')) reportStats.violacao++;
+            else if (tipo.includes('Sugestão')) reportStats.sugestao++;
+            else if (tipo.includes('Reclamação')) reportStats.reclamacao++;
+            
+            reportStats.total++;
+            localStorage.setItem('reportStats', JSON.stringify(reportStats));
+            updateStats();
+        }
+
+        // Funções de Formulário
+        function generatePreview() {
+            const nome = document.getElementById('nomeInput').value.trim();
+            const tipo = document.getElementById('tipoInput').value;
+            const motivo = document.getElementById('motivoInput').value.trim();
+
+            if (!nome || !tipo || !motivo) {
+                showError('❌ Por favor, preencha todos os campos!');
+                return;
+            }
+
+            if (nome.length < 2) {
+                showError('❌ Nome deve ter pelo menos 2 caracteres!');
+                return;
+            }
+
+            if (motivo.length < 150 && motivo.split('\n').length < 3) {
+                showError('❌ O motivo deve ter pelo menos 150 caracteres OU 3 linhas!');
+                return;
+            }
+
+            const now = new Date();
+            const data = now.toLocaleDateString('pt-BR');
+            const horario = now.toLocaleTimeString('pt-BR');
+
+            document.getElementById('previewNome').textContent = nome;
+            document.getElementById('previewTipo').textContent = tipo;
+            document.getElementById('previewMotivo').textContent = motivo;
+            document.getElementById('previewData').textContent = data;
+            document.getElementById('previewHorario').textContent = horario;
+
+            document.getElementById('previewCard').style.display = 'block';
+            document.getElementById('previewCard').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function sendReport() {
+            const nome = document.getElementById('nomeInput').value.trim();
+            const tipo = document.getElementById('tipoInput').value;
+            const motivo = document.getElementById('motivoInput').value.trim();
+            const sendBtn = document.getElementById('sendBtn');
+
+            sendBtn.textContent = '📤 ENVIANDO...';
+            sendBtn.disabled = true;
+
+            const now = new Date();
+            const data = now.toLocaleDateString('pt-BR');
+            const horario = now.toLocaleTimeString('pt-BR');
+            const reportId = Date.now();
+
+            const report = {
+                id: reportId,
+                nome,
+                tipo,
+                motivo,
+                data,
+                horario,
+                status: 'pendente'
+            };
+
+            try {
+                const response = await fetch(WEBHOOK_URL + '?wait=true', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        embeds: [{
+                            title: "📜 NOVO RELATÓRIO IMPERIAL",
+                            description: "📢 **ATENÇÃO CONSELHO IMPERIAL**\n\n**Sistema de Decisão Automática:**\n✅ **Use painel web para APROVAR**\n❌ **Use painel web para REJEITAR**\n\n*Controle total pelo site*",
+                            color: 0x7c3aed,
+                            fields: [
+                                { name: "👤 Súdito", value: nome, inline: true },
+                                { name: "📋 Categoria", value: tipo, inline: true },
+                                { name: "🆔 ID", value: `\`${reportId}\``, inline: true },
+                                { name: "📅 Data", value: data, inline: true },
+                                { name: "⏰ Horário", value: horario, inline: true },
+                                { name: "📊 Status", value: "🟡 **AGUARDANDO DECISÃO**", inline: true },
+                                { name: "📝 Motivo", value: `\`\`\`${motivo}\`\`\`` }
+                            ],
+                            footer: { 
+                                text: "Tribunal Supremo do Império • Sistema de Edição Automática" 
+                            },
+                            timestamp: new Date().toISOString()
+                        }],
+                        content: `📢 **NOVO RELATÓRIO IMPERIAL** 📢\n\n**ID:** \`${reportId}\`\n**Súdito:** ${nome}\n**Tipo:** ${tipo}\n\n**🎛️ PARA DECIDIR:**\n• Acesse o painel web do Tribunal\n• Use os botões ✅ APROVAR ou ❌ REJEITAR\n• Mensagem será editada automaticamente\n\n*Sistema de controle total integrado!*`
+                    })
+                });
+
+                const messageData = await response.json();
+                
+                if (messageData && messageData.id) {
+                    discordMessages[reportId] = messageData.id;
+                    localStorage.setItem('discordMessages', JSON.stringify(discordMessages));
+                    report.discordMessageId = messageData.id;
+                }
+
+                reportHistory.unshift(report);
+                if (reportHistory.length > 50) reportHistory.pop();
+                localStorage.setItem('reportHistory', JSON.stringify(reportHistory));
+                
+                incrementStat(tipo);
+                loadHistory();
+                showSuccess('✅ Relatório enviado! Use o painel de controle para aprovar/rejeitar.');
+                clearForm();
+                playSuccessSound();
+
+            } catch (error) {
+                console.error('Erro ao enviar relatório:', error);
+                showError('❌ Erro ao enviar relatório. Verifique sua conexão e tente novamente.');
+            }
+
+            sendBtn.textContent = '🚀 ENVIAR RELATÓRIO AO IMPÉRIO';
+            sendBtn.disabled = false;
+        }
+
+        function clearForm() {
+            document.getElementById('nomeInput').value = '';
+            document.getElementById('tipoInput').value = '';
+            document.getElementById('motivoInput').value = '';
+            document.getElementById('previewCard').style.display = 'none';
+            document.getElementById('charCount').textContent = '0/150 caracteres';
+            document.getElementById('charCount').style.color = '#9ca3af';
+        }
+
+        // Funções de Histórico
+        function loadHistory() {
+            const historySection = document.getElementById('reportsHistory');
+            const historyList = document.getElementById('historyList');
+            
+            if (reportHistory.length === 0) {
+                historySection.style.display = 'none';
+                return;
+            }
+
+            historySection.style.display = 'block';
+            historyList.innerHTML = reportHistory.map(report => `
+                <div class="history-item">
+                    <div class="history-header">
+                        <span class="history-name">👤 ${report.nome}</span>
+                        <div>
+                            <span class="history-date">📅 ${report.data} ⏰ ${report.horario}</span>
+                            <span class="history-status ${getStatusClass(report.status)}">
+                                ${getStatusText(report.status)}
+                            </span>
+                            ${report.discordMessageId ? '<span class="discord-status">🔗 Discord</span>' : ''}
+                        </div>
+                    </div>
+                    <div class="history-type">${report.tipo}</div>
+                    <div style="color: #d1d5db; font-size: 0.875rem; margin-top: 0.5rem;">
+                        ${report.motivo.length > 100 ? report.motivo.substring(0, 100) + '...' : report.motivo}
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem;">
+                        <small style="color: #6b7280;">ID: ${report.id}</small>
+                        ${report.status === 'pendente' ? `
+                            <div class="history-actions">
+                                <button onclick="aprovarRelatorio(${report.id})" class="action-btn approve-btn">
+                                    ✅ APROVAR
+                                </button>
+                                <button onclick="rejeitarRelatorio(${report.id})" class="action-btn reject-btn">
+                                    ❌ REJEITAR
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                    ${report.approvedAt ? `<div style="color: #10b981; font-size: 0.75rem; margin-top: 0.25rem;">✅ Aprovado em: ${report.approvedAt}</div>` : ''}
+                    ${report.rejectedAt ? `<div style="color: #ef4444; font-size: 0.75rem; margin-top: 0.25rem;">❌ Rejeitado em: ${report.rejectedAt}</div>` : ''}
+                    ${report.reason ? `<div style="color: #8b5cf6; font-size: 0.75rem; margin-top: 0.25rem;">📝 Motivo: ${report.reason}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function getStatusClass(status) {
+            switch(status) {
+                case 'pendente': return 'status-pending';
+                case 'aprovado': return 'status-approved';
+                case 'rejeitado': return 'status-rejected';
+                default: return 'status-pending';
+            }
+        }
+
+        function getStatusText(status) {
+            switch(status) {
+                case 'pendente': return '🟡 PENDENTE';
+                case 'aprovado': return '✅ APROVADO';
+                case 'rejeitado': return '❌ REJEITADO';
+                default: return '🟡 PENDENTE';
+            }
+        }
+
+        // Funções de Edição Discord
+        async function editDiscordMessage(reportId, newContent) {
+            const messageId = discordMessages[reportId];
+            if (!messageId) return false;
+
+            try {
+                const webhookUrl = WEBHOOK_URL.split('/webhooks/')[1];
+                const [webhookId, webhookToken] = webhookUrl.split('/');
+                
+                await fetch(`https://discord.com/api/v10/webhooks/${webhookId}/${webhookToken}/messages/${messageId}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newContent)
+                });
+                
+                return true;
+            } catch (error) {
+                console.error('Erro ao editar mensagem Discord:', error);
+                return false;
+            }
+        }
+
+        async function aprovarRelatorio(reportId) {
+            const report = reportHistory.find(r => r.id == reportId);
+            if (!report) return;
+
+            report.status = 'aprovado';
+            report.approvedAt = new Date().toLocaleString('pt-BR');
+            
+            if (report.discordMessageId) {
+                await editDiscordMessage(reportId, {
+                    embeds: [{
+                        title: "✅ RELATÓRIO APROVADO",
+                        description: "📋 **DECISÃO FINAL DO CONSELHO IMPERIAL**\n\n✅ **STATUS: APROVADO**\n⚖️ **DECISÃO TOMADA PELO PAINEL WEB**",
+                        color: 0x10b981,
+                        fields: [
+                            { name: "👤 Súdito", value: report.nome, inline: true },
+                            { name: "📋 Categoria", value: report.tipo, inline: true },
+                            { name: "🆔 ID", value: `\`${reportId}\``, inline: true },
+                            { name: "📅 Data Original", value: report.data, inline: true },
+                            { name: "⏰ Horário Original", value: report.horario, inline: true },
+                            { name: "✅ Aprovado em", value: report.approvedAt, inline: true },
+                            { name: "📝 Motivo", value: `\`\`\`${report.motivo}\`\`\`` }
+                        ],
+                        footer: { 
+                            text: "Tribunal Supremo do Império • Decisão Final" 
+                        },
+                        timestamp: new Date().toISOString()
+                    }],
+                    content: `✅ **RELATÓRIO APROVADO** ✅\n\n**ID:** \`${reportId}\`\n**Súdito:** ${report.nome}\n**Tipo:** ${report.tipo}\n\n🎉 **DECISÃO: APROVADO PELO CONSELHO**\n📋 Processado via Painel Web Imperial`
+                });
+            }
+
+            localStorage.setItem('reportHistory', JSON.stringify(reportHistory));
+            loadHistory();
+            showSuccess(`✅ Relatório ${reportId} aprovado com sucesso!`);
+        }
+
+        async function rejeitarRelatorio(reportId, motivo = null) {
+            if (!motivo) {
+                motivo = prompt('📝 Motivo da rejeição:', 'Não atende aos critérios imperiais');
+                if (!motivo) return;
+            }
+
+            const report = reportHistory.find(r => r.id == reportId);
+            if (!report) return;
+
+            report.status = 'rejeitado';
+            report.rejectedAt = new Date().toLocaleString('pt-BR');
+            report.reason = motivo;
+            
+            if (report.discordMessageId) {
+                await editDiscordMessage(reportId, {
+                    embeds: [{
+                        title: "❌ RELATÓRIO REJEITADO",
+                        description: "📋 **DECISÃO FINAL DO CONSELHO IMPERIAL**\n\n❌ **STATUS: REJEITADO**\n⚖️ **DECISÃO TOMADA PELO PAINEL WEB**",
+                        color: 0xef4444,
+                        fields: [
+                            { name: "👤 Súdito", value: report.nome, inline: true },
+                            { name: "📋 Categoria", value: report.tipo, inline: true },
+                            { name: "🆔 ID", value: `\`${reportId}\``, inline: true },
+                            { name: "📅 Data Original", value: report.data, inline: true },
+                            { name: "⏰ Horário Original", value: report.horario, inline: true },
+                            { name: "❌ Rejeitado em", value: report.rejectedAt, inline: true },
+                            { name: "📝 Motivo Original", value: `\`\`\`${report.motivo}\`\`\`` },
+                            { name: "🔍 Motivo da Rejeição", value: motivo }
+                        ],
+                        footer: { 
+                            text: "Tribunal Supremo do Império • Decisão Final" 
+                        },
+                        timestamp: new Date().toISOString()
+                    }],
+                    content: `❌ **RELATÓRIO REJEITADO** ❌\n\n**ID:** \`${reportId}\`\n**Súdito:** ${report.nome}\n**Tipo:** ${report.tipo}\n\n⚠️ **DECISÃO: REJEITADO PELO CONSELHO**\n📋 Processado via Painel Web Imperial\n**Motivo:** ${motivo}`
+                });
+            }
+
+            localStorage.setItem('reportHistory', JSON.stringify(reportHistory));
+            loadHistory();
+            showSuccess(`❌ Relatório ${reportId} rejeitado!`);
+        }
+
+        // Funções de Controle em Massa
+        async function approveAllPending() {
+            const pendingReports = reportHistory.filter(r => r.status === 'pendente');
+            if (pendingReports.length === 0) {
+                showError('❌ Nenhum relatório pendente encontrado!');
+                return;
+            }
+
+            if (!confirm(`✅ Aprovar ${pendingReports.length} relatórios pendentes?`)) return;
+
+            for (const report of pendingReports) {
+                await aprovarRelatorio(report.id);
+                await new Promise(resolve => setTimeout(resolve, 1000));
+            }
+
+            showSuccess(`✅ ${pendingReports.length} relatórios aprovados em massa!`);
+        }
+
+        async function rejectAllPending() {
+            const pendingReports = reportHistory.filter(r => r.status === 'pendente');
+            if (pendingReports.length === 0) {
+                showError('❌ Nenhum relatório pendente encontrado!');
+                return;
+            }
+
+            const motivo = prompt('📝 Motivo para rejeição em massa:', 'Limpeza administrativa');
+            if (!motivo) return;
+
+            if (!confirm(`❌ Rejeitar ${pendingReports.length} relatórios pendentes?`)) return;
+
+            for (const report of pendingReports) {
+                await rejeitarRelatorio(report.id, motivo);
+                await new Promise(resolve => setTimeout(resolve, 1000));
+            }
+
+            showSuccess(`❌ ${pendingReports.length} relatórios rejeitados em massa!`);
+        }
+
+        function exportData() {
+            const data = {
+                reportHistory,
+                reportStats,
+                discordMessages,
+                exportedAt: new Date().toISOString(),
+                totalReports: reportHistory.length,
+                pendingReports: reportHistory.filter(r => r.status === 'pendente').length,
+                approvedReports: reportHistory.filter(r => r.status === 'aprovado').length,
+                rejectedReports: reportHistory.filter(r => r.status === 'rejeitado').length
+            };
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `tribunal-imperio-dados-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            showSuccess('📊 Dados exportados com sucesso!');
+        }
+
+        function clearHistory() {
+            if (confirm('🗑️ Tem certeza que deseja limpar todo o histórico de relatórios?')) {
+                reportHistory = [];
+                discordMessages = {};
+                localStorage.removeItem('reportHistory');
+                localStorage.removeItem('discordMessages');
+                loadHistory();
+                showSuccess('🗑️ Histórico limpo com sucesso!');
+            }
+        }
+
+        // Sistema de Crimes
+        function toggleCrime(id, nome, minutos) {
+            const checkbox = document.getElementById(id);
+            const isSelected = selectedCrimes.find(c => c.id === id);
+            
+            if (isSelected) {
+                selectedCrimes = selectedCrimes.filter(c => c.id !== id);
+                totalPunishment -= minutos;
+                checkbox.checked = false;
+            } else {
+                selectedCrimes.push({ id, nome, minutos });
+                totalPunishment += minutos;
+                checkbox.checked = true;
+            }
+            
+            updateSentence();
+        }
+
+        function updateSentence() {
+            const sentenceCard = document.getElementById('sentenceCard');
+            const selectedCrimesDiv = document.getElementById('selectedCrimes');
+            const totalPunishmentDiv = document.getElementById('totalPunishment');
+            
+            if (selectedCrimes.length > 0) {
+                sentenceCard.style.display = 'block';
+                selectedCrimesDiv.textContent = selectedCrimes.map(c => c.nome).join(', ');
+                
+                let punishmentText = `PUNIÇÃO: ${totalPunishment} MINUTOS`;
+                if (totalPunishment >= 60) {
+                    const hours = Math.floor(totalPunishment / 60);
+                    const minutes = totalPunishment % 60;
+                    punishmentText += ` (${hours}h${minutes > 0 ? ` ${minutes}min` : ''})`;
+                }
+                
+                totalPunishmentDiv.textContent = punishmentText;
+                sentenceCard.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                sentenceCard.style.display = 'none';
+            }
+        }
+
+        function clearSentence() {
+            selectedCrimes = [];
+            totalPunishment = 0;
+            
+            document.querySelectorAll('.crime-checkbox').forEach(cb => {
+                cb.checked = false;
+            });
+            
+            updateSentence();
+        }
+
+        // Funções de Interface
+        function showSuccess(message) {
+            const alert = document.getElementById('successAlert');
+            alert.querySelector('span:last-child').textContent = message;
+            alert.style.display = 'flex';
+            setTimeout(() => alert.style.display = 'none', 5000);
+        }
+
+        function showError(message) {
+            const alert = document.getElementById('errorAlert');
+            alert.querySelector('span:last-child').textContent = message;
+            alert.style.display = 'flex';
+            setTimeout(() => alert.style.display = 'none', 5000);
+        }
+
+        function playSuccessSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                oscillator.frequency.setValueAtTime(1000, audioContext.currentTime + 0.1);
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.3);
+            } catch(e) {
+                // Som não suportado
+            }
+        }
+
+        // Log de Status do Sistema
+        console.log(`
+        🏛️ TRIBUNAL SUPREMO DO IMPÉRIO 🏛️
+        
+        📋 SISTEMA DE EDIÇÃO DISCORD ATIVO
+        ✅ Aprovar: Use botões no painel web
+        ❌ Rejeitar: Use botões no painel web
+        📝 Mensagens Discord editadas automaticamente
+        
+        📊 Funcionalidades:
+        - Aprovação/Rejeição individual
+        - Ações em massa
+        - Exportar dados JSON
+        - Integração completa Discord
+        - Sistema de crimes e sentenças
+        
+        👑 Administradores configurados: ${Object.keys(ADMIN_USERS).length}
+        📡 Webhook ativo: ${WEBHOOK_URL ? 'SIM' : 'NÃO'}
+        
+        ⚔️ VIVA AO IMPÉRIO! ⚔️
+        `);
+    </script>
+</body>
+</html>
